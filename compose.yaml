@@ -1,26 +1,26 @@
 services:
   elasticsearch:
-    image: 'docker.elastic.co/elasticsearch/elasticsearch:7.17.10'
+    image: 'docker.elastic.co/elasticsearch/elasticsearch:9.5.7@sha256:8aa3b18f6a26880f4c2fa1ffb37a48213e201b0b6a1a47412c66b1f5d533de91'
     environment:
-      - 'ELASTIC_PASSWORD=secret'
+      - 'ELASTIC_PASSWORD=${ELASTIC_PASSWORD:?set ELASTIC_PASSWORD for local dev}'
       - 'discovery.type=single-node'
-      - 'xpack.security.enabled=false'
+      - 'xpack.security.enabled=true'
     ports:
       - '9200'
       - '9300'
   mongodb:
-    image: 'mongo:latest'
+    image: 'mongo:8.0.38@sha256:9441accde1ef1963cd2c03f8b375d0e68fd0eec1ee087fb5735a4a688023e4f4'
     environment:
-      - 'MONGO_INITDB_DATABASE=mydatabase'
-      - 'MONGO_INITDB_ROOT_PASSWORD=secret'
-      - 'MONGO_INITDB_ROOT_USERNAME=root'
+      - 'MONGO_INITDB_DATABASE=electric_car_payment'
+      - 'MONGO_INITDB_ROOT_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD:?set MONGO_INITDB_ROOT_PASSWORD for local dev}'
+      - 'MONGO_INITDB_ROOT_USERNAME=ecp_admin'
     ports:
       - '27017'
   redis:
-    image: 'redis:latest'
+    image: 'redis:8.6.9-alpine@sha256:a7899374aeef41f2dfe1767cbb07ff47bfcdb6688ab7d5b3dd7c3998e4554c7'
     ports:
       - '6379'
   zipkin:
-    image: 'openzipkin/zipkin:latest'
+    image: 'openzipkin/zipkin:3.6.1@sha256:d17e856dcbba7ffeefbbfc252f89ab78a4ab6faed47e646d46daad78f91b5ee2'
     ports:
       - '9411'
